@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>粘贴辅助板</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <div class="brand">
+          <img class="mark" src="../icons/icon128.png" alt="" width="32" height="32" />
+          <div>
+            <h1>粘贴辅助板</h1>
+            <p class="tagline">记在这台电脑上，也可以直接写在这里</p>
+          </div>
+        </div>
+        <p class="count" id="count" aria-live="polite">0 / 50</p>
+      </header>
+
+      <div class="tools">
+        <form class="composer" id="composer">
+          <label class="sr" for="draft">输入或粘贴要保存的文字</label>
+          <textarea id="draft" rows="3" placeholder="输入或粘贴要记住的文字"></textarea>
+          <div class="composer-row">
+            <button type="button" id="draft-star" class="star" aria-pressed="false" aria-label="保存时收藏" title="保存时收藏"></button>
+            <span id="draft-star-label" class="composer-label">收藏</span>
+            <button type="submit" id="save-draft" class="save" disabled>保存</button>
+          </div>
+        </form>
+        <label class="search">
+          <span class="sr">搜索记录</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.25" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <path d="M16 16.5 20 20.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <input id="query" type="search" placeholder="搜索记录" autocomplete="off" spellcheck="false" />
+          <button type="button" id="clear-query" class="clear-query" hidden>清除</button>
+        </label>
+        <div class="filters" role="tablist" aria-label="筛选">
+          <button type="button" id="tab-all" role="tab" aria-selected="true" aria-controls="list">全部</button>
+          <button type="button" id="tab-fav" role="tab" aria-selected="false" aria-controls="list">
+            收藏 <span id="fav-count">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="list-wrap">
+        <div id="empty" class="empty" hidden></div>
+        <ul id="list" class="list"></ul>
+      </div>
+
+      <footer class="foot" id="foot">
+        <p id="status" class="status" role="status"></p>
+        <button type="button" id="clear" class="text-btn">清除未收藏</button>
+      </footer>
+    </div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
